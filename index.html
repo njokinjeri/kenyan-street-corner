@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kenyan Street Corner</title>
+    <link rel="icon" type="image/x-icon" href="/favicon_io/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png" />
+    <link rel="manifest" href="/favicon_io/site.webmanifest" />
+    <meta name="theme-color" content="#f5efe4" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,500&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+    <div id="paper-grain"></div>
+    <div id="paper-vignette"></div>
+
+    <div id="labels-layer"></div>
+
+    <header class="plate-header">
+      <h1 class="plate-title">Kenyan Street Corner</h1>
+      <p class="plate-subtitle">
+        Explore the local kiosks, fruit stall, and neighbours of a bustling street corner.
+      </p>
+    </header>
+
+    <div class="top-right-tools">
+      <div id="time-toast" class="time-toast" aria-live="polite"></div>
+
+      <button
+        id="btn-golden-hour"
+        title="Afternoon Sun"
+        class="glass-panel icon-circle-btn"
+        aria-label="Afternoon Sun"
+        data-time="afternoon"
+      >
+        <svg
+          id="icon-time-morning"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          style="display: none"
+        >
+          <path d="M12 2v4" />
+          <path d="m4.93 10.93 1.41 1.41" />
+          <path d="M2 18h2" />
+          <path d="M20 18h2" />
+          <path d="m19.07 10.93-1.41 1.41" />
+          <path d="M22 22H2" />
+          <path d="M16 18a4 4 0 0 0-8 0" />
+        </svg>
+
+        <svg
+          id="icon-time-afternoon"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+
+        <svg
+          id="icon-time-evening"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          style="display: none"
+        >
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+      <button
+        id="btn-compass"
+        title="Reset View"
+        class="glass-panel icon-circle-btn"
+        aria-label="Reset View"
+      >
+        <svg
+          id="compass-needle"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <polygon points="12 2 15 12 12 22 9 12 12 2" fill="rgba(200,75,40,0.28)" />
+          <polygon points="12 2 15 12 12 12 9 12 12 2" fill="#c84b28" />
+        </svg>
+      </button>
+    </div>
+
+    <aside id="inspect-panel" class="inspect-drawer">
+      <div class="drawer-head">
+        <div>
+          <h2 class="drawer-title">Scene Options</h2>
+          <p class="drawer-desc">Select any shop, vendor, boda boda, or animal to read its note.</p>
+        </div>
+        <button id="btn-close-inspect" class="close-icon-btn" aria-label="Close Scene Options">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-controls">
+        <div class="control-row">
+          <span>Peek Inside (Hide Roofs)</span>
+          <div
+            id="toggle-hide-roofs"
+            class="toggle-track"
+            role="switch"
+            tabindex="0"
+            aria-checked="false"
+          >
+            <div class="toggle-thumb"></div>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <span>Show Shop Labels</span>
+          <div
+            id="toggle-highlight-stores"
+            class="toggle-track"
+            role="switch"
+            tabindex="0"
+            aria-checked="false"
+          >
+            <div class="toggle-thumb"></div>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <span>Sketch Outlines</span>
+          <div
+            id="toggle-ink-outlines"
+            class="toggle-track active"
+            role="switch"
+            tabindex="0"
+            aria-checked="true"
+          >
+            <div class="toggle-thumb"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="slider-head">
+            <span>Lift Roofs</span>
+            <span id="val-roof-lift" class="font-mono-tech">0%</span>
+          </div>
+          <input
+            id="slider-roof-lift"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            aria-valuetext="0%"
+            class="arch-slider"
+          />
+        </div>
+
+        <div>
+          <div class="slider-head">
+            <span>Sketch Line Thickness</span>
+            <span id="val-ink-weight" class="font-mono-tech">100%</span>
+          </div>
+          <input
+            id="slider-ink-weight"
+            type="range"
+            min="0"
+            max="200"
+            value="100"
+            aria-valuetext="100%"
+            class="arch-slider"
+          />
+        </div>
+
+        <button id="btn-reset-inspect" class="reset-btn">Reset View Settings</button>
+      </div>
+    </aside>
+
+    <div id="note-card" class="note-card hidden">
+      <div class="note-head">
+        <div>
+          <span id="note-badge" class="note-badge">SHOP 01 • FRUIT &amp; GREENS</span>
+          <h3 id="note-title" class="note-title">Mama Mboga Fresh Fruits</h3>
+        </div>
+        <button id="btn-close-note" class="close-icon-btn" aria-label="Close Note">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p id="note-body" class="note-body"></p>
+      <div class="note-footer">
+        <div class="note-meta-block">
+          <span id="note-est" class="note-est"></span>
+          <p id="note-funfact" class="note-funfact"></p>
+        </div>
+        <button id="btn-next-structure" class="next-struct-btn">Keep Strolling</button>
+      </div>
+    </div>
+
+    <div id="controls-hint" class="controls-hint">
+      <span
+        >Drag to orbit • Right-drag to pan • Tap any shop, vendor, boda boda, or animal to read its
+        story • Scroll to zoom</span
+      >
+    </div>
+
+    <nav class="bottom-dock">
+      <div class="dock-pill">
+        <button id="btn-mode-orbit" class="dock-btn active">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="9" ry="3.5" />
+          </svg>
+          <span>Orbit</span>
+        </button>
+
+        <div class="dock-sep"></div>
+
+        <button id="btn-original-view" class="dock-btn">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span class="label-full">Original View</span>
+          <span class="label-short">Reset</span>
+        </button>
+
+        <button id="btn-field-notes" class="dock-btn">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+          <span class="label-full">Field Notes</span>
+          <span class="label-short">Notes</span>
+        </button>
+
+        <button id="btn-inspect" class="dock-btn">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span>Explore</span>
+        </button>
+      </div>
+
+      <button
+        id="btn-audio"
+        title="Toggle Street, Chicken & Matatu Ambience"
+        class="audio-btn"
+        aria-label="Toggle Ambience Audio"
+      >
+        <svg
+          id="icon-audio-off"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+        <svg
+          id="icon-audio-on"
+          width="16"
+          height="16"
+          style="display: none; color: #c84b28"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+      </button>
+    </nav>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
